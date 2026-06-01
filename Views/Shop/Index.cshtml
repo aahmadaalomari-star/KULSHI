@@ -1,0 +1,298 @@
+﻿@model List<KULSHI.Models.Product>
+
+<!-- breadcrumb -->
+<section class="breadcrumb_part">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb_iner">
+                    <h2 style="color:white;font-weight:700;">Product List</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- product list -->
+<section class="product_list section_padding">
+    <div class="container">
+        <div class="row">
+
+            <!-- ================= Sidebar ================= -->
+            <div class="col-md-4">
+                <div class="">
+
+                    <!-- Search -->
+                    <div class="single_sedebar">
+                        <form asp-action="Index" method="get" class="search_box">
+                            <input type="text"
+                                   name="search"
+                                   value="@Context.Request.Query["search"]"
+                                   placeholder="Search ">
+                            <button type="submit">
+                                <i class="ti-search"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="single_sedebar">
+                        <div class="custom_select">
+
+                            <div class="custom_select_header" id="categoryToggle">
+                                <span>Categories</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+
+                            <div class="custom_select_body" id="categoryMenu">
+                                <a asp-action="Index" class="dropdown_item">All</a>
+
+                                @foreach (var cat in ViewBag.Categories)
+                                {
+                                    <a asp-action="Index"
+                                       asp-route-categoryId="@cat.Id"
+                                       class="dropdown_item">
+                                        @cat.Name
+                                    </a>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ================= Products ================= -->
+            <div class="col-md-8">
+                <div class="product_list">
+                    <div class="row">
+
+                        @if (Model.Any())
+                        {
+                            @foreach (var product in Model)
+                            {
+                                var firstImage = product.Variants
+                                .SelectMany(v => v.Images)
+                                .FirstOrDefault()?.ImageUrl ?? "/images/no-image.png";
+
+                                var minPrice = product.Variants.Any()
+                                ? product.Variants.Min(v => v.Price)
+                                : 0;
+
+                                <div class="col-lg-6 col-sm-6">
+                                    <div class="single_product_item">
+
+                                        <img src="@firstImage"
+                                             class="img-fluid product_img" />
+
+                                        <div class="product_info">
+                                            <h3>
+                                                <a asp-controller="Shop"
+                                                   asp-action="Details"
+                                                   asp-route-id="@product.Id">
+                                                    @product.Name
+                                                </a>
+                                            </h3>
+
+                                            <p class="price">From @minPrice JD</p>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    No products found.
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+
+    /* ===== Sidebar Card ===== */
+    .product_sidebar {
+        background: #fff;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    }
+
+    /* ===== Search ===== */
+    /* ===== Brand Styled Search ===== */
+    .search_box {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+        /* Input */
+        .search_box input {
+            width: 100%;
+            padding: 14px 55px 14px 20px;
+            border-radius: 30px; /* يخليه ناعم زي الصورة */
+            border: 2px solid #6AB3C1;
+            outline: none;
+            font-size: 14px;
+            background: #ffffff;
+            color: #1A4367;
+            transition: all 0.3s ease;
+        }
+
+            /* Placeholder */
+            .search_box input::placeholder {
+                color: #6AB3C1;
+                font-weight: 500;
+            }
+
+            /* Focus Effect */
+            .search_box input:focus {
+                border-color: #6AB3C1;
+                box-shadow: 0 0 0 4px rgba(26,67,103,0.15);
+            }
+
+        /* Button */
+        .search_box button {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #6AB3C1;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            /* Hover */
+            .search_box button:hover {
+                background: #6AB3C1;
+                box-shadow: 0 4px 15px rgba(106,179,193,0.5);
+                transform: translateY(-50%) scale(1.05);
+            }
+
+    /* ===== Custom Dropdown ===== */
+    .custom_select {
+        margin-top: 25px;
+    }
+
+    .custom_select_header {
+        background: #6AB3C1;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .custom_select_header:hover {
+            background: #6AB3C1;
+        }
+
+    .custom_select_body {
+        display: none;
+        background: #f4fafb;
+        border: 1px solid #6AB3C1;
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+        padding: 8px 0;
+    }
+
+    .dropdown_item {
+        display: block;
+        padding: 10px 18px;
+        text-decoration: none;
+        color: #6AB3C1;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+        .dropdown_item:hover {
+            background: #6AB3C1;
+            color: #fff;
+        }
+
+    /* Rotate icon */
+    .rotate {
+        transform: rotate(180deg);
+        transition: 0.3s;
+    }
+
+    /* ===== Product Card ===== */
+    .single_product_item {
+        border-radius: 18px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        transition: 0.3s;
+        margin-bottom: 30px;
+    }
+
+        .single_product_item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(26,67,103,0.25);
+        }
+
+    .product_img {
+        height: 450px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .product_info {
+        padding: 18px;
+    }
+
+        .product_info h3 a {
+            color: #6AB3C1;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+            .product_info h3 a:hover {
+                color: #6AB3C1;
+            }
+
+    .price {
+        color: #6AB3C1;
+        font-weight: bold;
+        margin-top: 8px;
+    }
+
+</style>
+
+<script>
+    const toggle = document.getElementById("categoryToggle");
+    const menu = document.getElementById("categoryMenu");
+
+    toggle.addEventListener("click", function () {
+        menu.style.display =
+            menu.style.display === "block" ? "none" : "block";
+
+        toggle.querySelector("i").classList.toggle("rotate");
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!toggle.contains(e.target) && !menu.contains(e.target)) {
+            menu.style.display = "none";
+            toggle.querySelector("i").classList.remove("rotate");
+        }
+    });
+</script>

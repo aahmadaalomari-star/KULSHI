@@ -1,0 +1,417 @@
+﻿@model List<KULSHI.Models.CartItem>
+
+@{
+    var subtotal = Model.Sum(x => x.ProductVariant.Price * x.Quantity);
+}
+
+<form asp-action="Checkout" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="GovernorateId" id="govInput" />
+    <input type="hidden" name="AreaId" id="areaInput" />
+
+    <section class="checkout_area section_padding">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- LEFT SIDE -->
+                <div class="col-lg-8">
+
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold mb-4 text-uppercase" style="color:#214E70">
+                                Shipping Address
+                            </h5>
+
+                            <div class="row g-4">
+
+                                <!-- Governorate -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" style="color:#214E70">
+                                        Governorate
+                                    </label>
+                                    <div class="custom_select mb-3">
+                                        <div class="custom_select_header" id="govToggle">
+                                            <span id="selectedGov">Governorate</span>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                        <div class="custom_select_body" id="govMenu">
+                                            @foreach (var g in ViewBag.Governorates)
+                                            {
+                                                <a href="javascript:void(0)"
+                                                   class="dropdown_item gov_item"
+                                                   data-id="@g.Id">
+                                                    @g.Name
+                                                </a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Area -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" style="color:#214E70">
+                                        Area
+                                    </label>
+                                    <div class="custom_select">
+                                        <div class="custom_select_header" id="areaToggle">
+                                            <span id="selectedArea">Select Area</span>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </div>
+                                        <div class="custom_select_body" id="areaMenu"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Street -->
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <label>Street Name</label>
+                                        <input type="text"
+                                               name="StreetName"
+                                               id="streetName"
+                                               class="form-control rounded-3"
+                                               placeholder="Street Name"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <label>Location Description</label>
+                                        <input name="LocationDescription"
+                                                  id="locationDescription"
+                                                  class="form-control rounded-3"
+                                                  placeholder="Location Description" />
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Payment -->
+                            <hr class="my-4">
+
+                            <h6 class="fw-bold mb-3" style="color:#214E70">
+                                Payment Method
+                            </h6>
+
+                            <div class="payment-options">
+
+                                <div class="form-check m-0">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           name="PaymentMethod"
+                                           value="Cash"
+                                           checked>
+                                    <label class="form-check-label ms-1">
+                                        Cash on Delivery
+                                    </label>
+                                </div>
+
+                                <div class="form-check m-0">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           name="PaymentMethod"
+                                           value="PayPal">
+                                    <label class="form-check-label ms-1">
+                                        Pay with PayPal
+                                    </label>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="col-lg-4">
+
+                    <div class="card shadow-sm border-0 rounded-4 position-sticky" style="top:120px;">
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold mb-4 text-uppercase" style="color:#214E70">
+                                Your Order
+                            </h5>
+
+                            @foreach (var item in Model)
+                            {
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>
+                                        @item.ProductVariant.Product.Name
+                                        <small class="text-muted">x @item.Quantity</small>
+                                    </span>
+                                    <span class="fw-semibold" style="color:#214E70">
+                                        @(item.ProductVariant.Price* item.Quantity) JD
+                                    </span>
+                                </div>
+                            }
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <span>@subtotal JD</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Delivery</span>
+                                <span id="deliveryFee">0 JD</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between fw-bold fs-5 mt-3">
+                                <span>Total</span>
+                                <span id="totalAmount" style="color:#214E70">
+                                    @subtotal JD
+                                </span>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn w-100 mt-4 rounded-pill fw-semibold"
+                                    style="background:#214E70; color:white;">
+                                Confirm Order
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</form>
+
+<style>
+    /* ===== Section Background ===== */
+    .checkout_area {
+        background-color: #f5f7f9;
+    }
+
+    /* ===== Address Box ===== */
+    .address_box {
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        border-top: 6px solid #214E70;
+    }
+
+        .address_box h5 {
+            color: #214E70;
+            font-weight: 700;
+        }
+
+    /* Labels */
+    .address_label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+        color: #214E70;
+    }
+
+    /* ===== Inputs ===== */
+    .modern_input {
+        border-radius: 15px;
+        padding: 12px 16px;
+        border: 2px solid #9E9E9E;
+        transition: 0.2s;
+    }
+
+        .modern_input:focus {
+            border-color: #5FB3B8;
+            box-shadow: 0 0 0 4px rgba(95,179,184,0.15);
+        }
+
+    /* ===== Payment Radio ===== */
+    .form-check-input:checked {
+        background-color: #214E70;
+        border-color: #214E70;
+    }
+
+    /* ===== Summary Box ===== */
+    .order_box {
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        border-top: 6px solid #214E70;
+        position: sticky;
+        top: 120px;
+    }
+
+        .order_box h3 {
+            color: #214E70;
+            font-weight: 700;
+        }
+
+        .order_box ul li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #9E9E9E;
+        }
+
+            .order_box ul li span {
+                color: #214E70;
+                font-weight: 600;
+            }
+
+    /* ===== Total Highlight ===== */
+    #totalAmount {
+        font-size: 18px;
+        font-weight: 700;
+        color: #214E70;
+    }
+
+    /* ===== Checkout Button ===== */
+    .checkout_btn {
+        background-color: #214E70;
+        border: none;
+        padding: 14px;
+        border-radius: 30px;
+        color: white;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .checkout_btn:hover {
+            background-color: #5FB3B8;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(33,78,112,0.3);
+        }
+
+    /* ===== Custom Dropdown ===== */
+    .custom_select_header {
+        background: #214E70;
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.2s;
+    }
+
+        .custom_select_header:hover {
+            background: #5FB3B8;
+        }
+
+    .custom_select_body {
+        display: none;
+        background: #ffffff;
+        border: 2px solid #214E70;
+        border-top: none;
+        border-radius: 0 0 15px 15px;
+        padding: 8px 0;
+    }
+
+    .dropdown_item {
+        display: block;
+        padding: 10px 18px;
+        color: #214E70;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .dropdown_item:hover {
+            background: #5FB3B8;
+            color: #fff;
+        }
+
+    /* Rotate animation */
+    .rotate {
+        transform: rotate(180deg);
+    }
+    /* ===== Payment Options Layout ===== */
+    .payment-options {
+        display: flex;
+        align-items: center;
+        gap: 25px; 
+    }
+</style>
+<script>
+    let subTotal = @subtotal;
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const govToggle = document.getElementById("govToggle");
+        const govMenu = document.getElementById("govMenu");
+        const areaToggle = document.getElementById("areaToggle");
+        const areaMenu = document.getElementById("areaMenu");
+
+        const selectedGov = document.getElementById("selectedGov");
+        const selectedArea = document.getElementById("selectedArea");
+
+        const deliverySpan = document.getElementById("deliveryFee");
+        const totalSpan = document.getElementById("totalAmount");
+
+        // Toggle dropdowns
+        govToggle.addEventListener("click", () => {
+            govMenu.style.display = govMenu.style.display === "block" ? "none" : "block";
+        });
+
+        areaToggle.addEventListener("click", () => {
+            areaMenu.style.display = areaMenu.style.display === "block" ? "none" : "block";
+        });
+
+        // Select Governorate
+        document.querySelectorAll(".gov_item").forEach(item => {
+
+            item.addEventListener("click", function () {
+
+                const govId = this.dataset.id;
+                const govName = this.innerText;
+
+                document.getElementById("govInput").value = govId;
+
+                selectedGov.innerText = govName;
+                govMenu.style.display = "none";
+
+                selectedArea.innerText = "Select Area";
+                areaMenu.innerHTML = "";
+
+                deliverySpan.innerText = "0 JD";
+                totalSpan.innerText = subTotal + " JD";
+
+                fetch('@Url.Action("GetAreas", "Cart")?governorateId=' + govId)
+                    .then(res => res.json())
+                    .then(data => {
+
+                        data.forEach(area => {
+
+                            const a = document.createElement("a");
+                            a.classList.add("dropdown_item");
+                            a.innerText = area.name;
+                            a.dataset.id = area.id;
+                            a.dataset.fee = area.deliveryFee;
+
+                            a.addEventListener("click", function () {
+
+                                document.getElementById("areaInput").value = area.id;
+
+                                selectedArea.innerText = area.name;
+                                areaMenu.style.display = "none";
+
+                                let fee = parseFloat(area.deliveryFee);
+                                let total = parseFloat(subTotal) + fee;
+
+                                deliverySpan.innerText = fee.toFixed(2) + " JD";
+                                totalSpan.innerText = total.toFixed(2) + " JD";
+                            });
+
+                            areaMenu.appendChild(a);
+                        });
+
+                    });
+
+            });
+
+        });
+
+    });
+</script>

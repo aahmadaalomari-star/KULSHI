@@ -1,0 +1,121 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using KULSHI
+
+@model List<IdentityUser>
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    .main-card-color {
+        background-color: #1A4367 !important;
+        color: white !important;
+    }
+
+    .table-head-color {
+        background-color: #6AB3C1 !important;
+        color: white !important;
+    }
+
+    .btn-custom {
+        background-color: #1A4367;
+        color: white;
+        border: none;
+    }
+
+    .btn-custom:hover {
+        background-color: #163a5c;
+        color: white;
+    }
+
+    .btn-outline-custom {
+        border: 1px solid #1A4367;
+        color: #1A4367;
+    }
+
+    .btn-outline-custom:hover {
+        background-color: #1A4367;
+        color: white;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+
+        <!-- Card Header -->
+        <div class="card-header main-card-color d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <i class="fa-solid fa-users me-2"></i>
+                <h5 class="mb-0">Users List</h5>
+            </div>
+
+            <a asp-action="CreateRole"
+               asp-controller="User"
+               class="btn btn-sm btn-light">
+                <i class="fa-solid fa-plus me-1"></i>
+                Create Role
+            </a>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body p-0">
+            <table class="table table-bordered table-hover mb-0 text-center align-middle">
+
+                <!-- Table Header -->
+                <thead class="table-head-color">
+                    <tr>
+                        <th>
+                            <i class="fa-solid fa-user"></i> Username
+                        </th>
+                        <th>
+                            <i class="fa-solid fa-envelope"></i> Email
+                        </th>
+                        <th>
+                            <i class="fa-solid fa-phone"></i> Phone
+                        </th>
+                        <th>
+                            <i class="fa-solid fa-gear"></i> Action
+                        </th>
+                    </tr>
+                </thead>
+
+                <!-- Table Body -->
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-muted py-4">
+                                <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                No Users In System
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var i in Model)
+                        {
+                            <tr>
+                                <td>@i.UserName</td>
+                                <td>@i.Email</td>
+                                <td>
+                                    @(string.IsNullOrEmpty(i.PhoneNumber) ? "—" : i.PhoneNumber)
+                                </td>
+                                <td>
+                                    <a asp-action="ManageRole"
+                                       asp-controller="User"
+                                       asp-route-id="@i.Id"
+                                       class="btn btn-sm btn-outline-custom">
+                                        <i class="fa-solid fa-user-gear me-1"></i>
+                                        Manage Role
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>

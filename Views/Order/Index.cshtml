@@ -1,0 +1,160 @@
+﻿@using KULSHI
+@using KULSHI.Models
+@model List<Order>
+
+<section class="section_padding orders-section">
+    <div class="container">
+
+        <h2 class="mb-5 text-center main-title">My Orders</h2>
+
+        @if (!Model.Any())
+        {
+            <div class="alert custom-alert text-center">
+                You have no orders yet.
+            </div>
+        }
+        else
+        {
+            foreach (var order in Model)
+            {
+                <div class="order_box mb-5">
+
+                    <div class="order_header d-flex justify-content-between align-items-center flex-wrap">
+
+                        <div>
+                            <strong class="order-number">Order #@order.Id</strong><br />
+                            <span class="order-status">Status: @order.Status</span>
+                        </div>
+
+                        <div class="total-box">
+                            Total: <strong>@order.TotalAmount JD</strong>
+                        </div>
+
+                        <div class="text-end mt-3">
+                            <a asp-controller="Order"
+                               asp-action="Details"
+                               asp-route-id="@order.Id"
+                               class="btn btn-kulshi btn-sm">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+
+                    <hr class="custom-divider" />
+
+                    @foreach (var item in order.OrderItems)
+                    {
+                        <div class="row align-items-center mb-3 order-item-row">
+
+                            <div class="col-3">
+                                <strong>@item.ProductVariant.Product.Name</strong>
+                            </div>
+
+                            <div class="col-2 text-center text-muted-custom">
+                                @item.ProductVariant.Color
+                            </div>
+
+                            <div class="col-2 text-center text-muted-custom">
+                                @item.ProductVariant.Size
+                            </div>
+
+                            <div class="col-3 text-center text-muted-custom">
+                                Quantity: @item.Quantity
+                            </div>
+
+                            <div class="col-2 text-end">
+                                <strong>@item.PriceAtPurchase JD</strong>
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+        }
+
+    </div>
+</section>
+
+<style>
+
+    /* Section Background */
+    .orders-section {
+        background-color: #f5f7f9;
+    }
+
+    /* Main Title */
+    .main-title {
+        color: #214E70;
+        font-weight: 700;
+    }
+
+    /* Order Card */
+    .order_box {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 15px;
+        border-left: 6px solid #214E70;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        transition: 0.3s ease;
+    }
+
+        .order_box:hover {
+            transform: translateY(-3px);
+        }
+
+    /* Header */
+    .order_header {
+        font-size: 17px;
+    }
+
+    .order-number {
+        color: #214E70;
+        font-size: 18px;
+    }
+
+    .order-status {
+        color: #5FB3B8;
+        font-weight: 600;
+    }
+
+    .total-box {
+        color: #214E70;
+        font-size: 17px;
+    }
+
+    /* Divider */
+    .custom-divider {
+        border-top: 2px solid #9E9E9E;
+        opacity: 0.3;
+    }
+
+    /* Muted text */
+    .text-muted-custom {
+        color: #9E9E9E;
+    }
+
+    /* Custom Button */
+    .btn-kulshi {
+        background-color: #214E70;
+        color: #fff;
+        border-radius: 8px;
+        padding: 5px 15px;
+        transition: 0.3s;
+    }
+
+        .btn-kulshi:hover {
+            background-color: #5FB3B8;
+            color: #fff;
+        }
+
+    /* Alert */
+    .custom-alert {
+        background-color: #5FB3B8;
+        color: white;
+        border-radius: 10px;
+        border: none;
+        padding: 15px;
+    }
+
+</style>

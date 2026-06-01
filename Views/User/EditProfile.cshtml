@@ -1,0 +1,155 @@
+﻿@model EditProfileVM
+
+<section class="section_padding edit-profile-area">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <div class="card profile-card shadow-sm border-0 rounded-4">
+
+                    <div class="card-header profile-header text-center">
+                        <h4 style="color:white" class="mb-0">Edit Profile</h4>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        @if (TempData["Success"] != null)
+                        {
+                            <div class="alert alert-success rounded-3">
+                                @TempData["Success"]
+                            </div>
+                        }
+
+                        <form asp-action="EditProfile" method="post">
+
+                            <!-- Username -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Username
+                                </label>
+
+                                <input name="UserName"
+                                       value="@Model.UserName?.Replace("_", " ")"
+                                       class="form-control kulshi-input" />
+
+                                <span asp-validation-for="UserName"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Email
+                                </label>
+
+                                <input asp-for="Email"
+                                       class="form-control kulshi-input" />
+
+                                <span asp-validation-for="Email"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">
+                                    Phone
+                                </label>
+
+                                <input asp-for="PhoneNumber"
+                                       class="form-control kulshi-input" />
+
+                                <span asp-validation-for="PhoneNumber"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-flex justify-content-between">
+
+                                <a asp-action="Profile"
+                                   class="btn btn-outline-kulshi">
+                                    Back
+                                </a>
+
+                                <button type="submit"
+                                        class="btn btn-kulshi">
+                                    Save Changes
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+
+    /* ===== Background ===== */
+    .edit-profile-area {
+        background-color: #f5f7f9;
+    }
+
+    /* ===== Card ===== */
+    .profile-card {
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+    }
+
+    /* ===== Header ===== */
+    .profile-header {
+        background-color: #214E70;
+        color: white;
+        border-top-left-radius: 25px;
+        border-top-right-radius: 25px;
+        font-weight: 600;
+    }
+
+    /* ===== Inputs ===== */
+    .kulshi-input {
+        border-radius: 12px;
+        border: 2px solid #9E9E9E;
+        padding: 10px 15px;
+        transition: 0.2s ease;
+    }
+
+        .kulshi-input:focus {
+            border-color: #5FB3B8;
+            box-shadow: 0 0 0 3px rgba(95,179,184,0.15);
+        }
+
+    /* ===== Buttons ===== */
+    .btn-kulshi {
+        background-color: #214E70;
+        color: white;
+        border-radius: 30px;
+        padding: 8px 25px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+        .btn-kulshi:hover {
+            background-color: #5FB3B8;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-outline-kulshi {
+        border: 2px solid #214E70;
+        color: #214E70;
+        border-radius: 30px;
+        padding: 8px 25px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+        .btn-outline-kulshi:hover {
+            background-color: #214E70;
+            color: white;
+        }
+
+</style>

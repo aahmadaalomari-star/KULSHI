@@ -1,0 +1,328 @@
+﻿@model List<KULSHI.Models.Product>
+
+<div class="container py-5 product-admin">
+
+    @Html.AntiForgeryToken()
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0 page-title">📦 Product Management</h2>
+            <small class="text-muted-custom">Manage your store products easily</small>
+        </div>
+
+        <a asp-action="Index"
+           asp-controller="Category"
+           class="btn btn-kulshi px-4 shadow-sm rounded-pill">
+            <i class="fa fa-plus me-2"></i> Add Category
+        </a>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="card shadow-sm border-0 mb-4 rounded-4">
+        <div class="card-body">
+
+            <form method="get" asp-action="Index" class="row g-3 align-items-end">
+
+                <!-- Search -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold label-k">Search</label>
+                    <input type="text"
+                           name="search"
+                           value="@ViewBag.Search"
+                           class="form-control kulshi-input"
+                           placeholder="Search product..." />
+                </div>
+
+                <!-- Category -->
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold label-k">Category</label>
+
+                    <div class="dropdown w-100">
+                        <button class="btn btn-kulshi-outline dropdown-toggle w-100 text-start"
+                                type="button"
+                                data-bs-toggle="dropdown">
+                            @(ViewBag.SelectedCategoryName ?? "All Categories")
+                        </button>
+
+                        <ul class="dropdown-menu w-100">
+
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-action="Index">
+                                    All Categories
+                                </a>
+                            </li>
+
+                            @foreach (var cat in ViewBag.Categories)
+                            {
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-action="Index"
+                                       asp-route-categoryId="@cat.Id"
+                                       asp-route-search="@ViewBag.Search">
+                                        @cat.Name
+                                    </a>
+                                </li>
+                            }
+
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-kulshi px-4 rounded-pill">
+                        <i class="fa fa-search me-1"></i> Search
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-kulshi-outline px-4 rounded-pill">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Product -->
+    <a asp-action="Create"
+       class="btn btn-kulshi px-4 shadow-sm rounded-pill mb-3">
+        <i class="fa fa-plus me-2"></i> Add Product
+    </a>
+
+    <!-- Table -->
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+                <table class="table align-middle text-center mb-0 kulshi-table">
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Min Price</th>
+                            <th>Stock</th>
+                            <th>Main Image</th>
+                            <th width="220">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="7" class="py-5 text-muted-custom">
+                                    🚫 No Products Found
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var product in Model)
+                            {
+                                var firstImage = product.Variants
+                                .SelectMany(v => v.Images)
+                                .FirstOrDefault()?.ImageUrl;
+
+                                var minPrice = product.Variants.Any()
+                                ? product.Variants.Min(v => v.Price)
+                                : 0;
+
+                                var totalStock = product.Variants.Sum(v => v.Stock);
+
+                                <tr>
+                                    <td class="fw-semibold text-primary-k">
+                                        @product.Name
+                                    </td>
+
+                                    <td>
+                                        <span class="badge badge-category">
+                                            @product.Category?.Name
+                                        </span>
+                                    </td>
+
+                                    <td class="text-muted-custom small">
+                                        @(product.Description?.Length > 40
+                                                                        ? product.Description.Substring(0, 40) + "..."
+                                                                        : product.Description)
+                            </td>
+
+                                    <td class="fw-bold text-primary-k">
+                                        @minPrice JD
+                                    </td>
+
+                                    <td>
+                                        <span class="badge badge-stock">
+                                            @totalStock
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                @if (!string.IsNullOrEmpty(firstImage))
+                                        {
+                                            <img src="@firstImage"
+                                                 class="product-img shadow-sm" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted-custom small">
+                                                No Image
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-1">
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@product.Id"
+                                               class="btn btn-sm btn-outline-warning rounded-pill">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+
+                                            <a asp-action="AddVariant"
+                                               asp-route-productId="@product.Id"
+                                               class="btn btn-sm btn-outline-info rounded-pill">
+                                                <i class="fa fa-layer-group"></i>
+                                            </a>
+
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-danger rounded-pill"
+                                                    onclick="confirmDelete(@product.Id, '@product.Name')">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+
+    /* Background */
+    .product-admin {
+        background-color: #f5f7f9;
+    }
+
+    /* Titles */
+    .page-title {
+        color: #214E70;
+    }
+
+    .text-muted-custom {
+        color: #9E9E9E;
+    }
+
+    /* Buttons */
+    .btn-kulshi {
+        background-color: #214E70;
+        color: #fff;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-kulshi:hover {
+            background-color: #5FB3B8;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+    .btn-kulshi-outline {
+        border: 2px solid #214E70;
+        color: #214E70;
+        background: transparent;
+    }
+
+        .btn-kulshi-outline:hover {
+            background-color: #214E70;
+            color: #fff;
+        }
+
+    /* Input */
+    .kulshi-input {
+        border: 2px solid #9E9E9E;
+        border-radius: 10px;
+    }
+
+        .kulshi-input:focus {
+            border-color: #5FB3B8;
+            box-shadow: none;
+        }
+
+    /* Table */
+    .kulshi-table thead {
+        background-color: #214E70;
+        color: #fff;
+    }
+
+    .kulshi-table tbody tr:hover {
+        background-color: rgba(95,179,184,0.08);
+    }
+
+    /* Badges */
+    .badge-category {
+        background-color: #5FB3B8;
+        color: #fff;
+    }
+
+    .badge-stock {
+        background-color: #214E70;
+        color: #fff;
+    }
+
+    /* Image */
+    .product-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid #5FB3B8;
+    }
+
+    .text-primary-k {
+        color: #214E70;
+    }
+
+</style>
+
+<script>
+    function confirmDelete(id, name) {
+
+        if (confirm("Are you sure you want to delete '" + name + "' ?")) {
+
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+            const formData = new FormData();
+            formData.append("id", id);
+            formData.append("__RequestVerificationToken", token);
+
+            fetch('/Product/DeleteConfirmed', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    alert("Delete failed");
+                }
+            });
+        }
+    }
+</script>

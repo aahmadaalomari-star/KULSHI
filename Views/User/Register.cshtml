@@ -1,0 +1,137 @@
+﻿@model KULSHI.Models.Vw_User_Account
+<!--================Register_part Area =================-->
+<section class="login_part section_padding ">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- قسم "New to our Shop" -->
+            <div class="col-lg-6 col-md-6">
+                <div class="login_part_text text-center">
+                    <div class="login_part_text_iner">
+                        <h2>New here?</h2>
+                        <p>Create your account to enjoy all the benefits of our shop.</p>
+                        <a asp-action="Login" asp-controller="User" class="btn_3">Already have an account? Login</a>
+                    </div>
+                </div>
+            </div>
+          
+            <!-- Right Side: Register Form -->
+            <div class="col-lg-6 col-md-6">
+                <div class="register_part_form">
+                    <div class="register_part_form_iner">
+                        <h3>
+                            Create Account <br>
+                            Please fill your details below
+                        </h3>
+
+                        <form asp-action="Register" asp-controller="User" method="post" class="row contact_form" novalidate>
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                            <div class="col-md-12 form-group p_star">
+                                <label asp-for="User_Name">User Name</label>
+                                <input asp-for="User_Name" class="form-control" placeholder="Enter User Name" />
+                                <span asp-validation-for="User_Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12 form-group p_star">
+                                <label asp-for="User_Email">Email</label>
+                                <input asp-for="User_Email" type="email" class="form-control" placeholder="Enter Email" />
+                                <span asp-validation-for="User_Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12 form-group p_star">
+                                <label asp-for="PhoneNumber">Phone Number</label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="Enter Phone Number" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12 form-group p_star">
+                                <label asp-for="Password">Password</label>
+
+                                <div class="input-group">
+                                    <input asp-for="Password"
+                                           type="password"
+                                           class="form-control"
+                                           id="passwordInput"
+                                           placeholder="Enter Password" />
+
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" style="cursor:pointer;"
+                                              onclick="togglePassword('passwordInput','toggleIcon1')">
+                                            <i class="fa fa-eye" id="toggleIcon1"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12 form-group p_star">
+                                <label asp-for="Confirm_Password">Confirm Password</label>
+
+                                <div class="input-group">
+                                    <input asp-for="Confirm_Password"
+                                           type="password"
+                                           class="form-control"
+                                           id="confirmPasswordInput"
+                                           placeholder="Confirm Password" />
+
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" style="cursor:pointer;"
+                                              onclick="togglePassword('confirmPasswordInput','toggleIcon2')">
+                                            <i class="fa fa-eye" id="toggleIcon2"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <span asp-validation-for="Confirm_Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12 form-group">
+                                <div class="creat_account d-flex align-items-center">
+                                    <input type="checkbox" id="agree_terms" name="agree_terms">
+                                    <label for="agree_terms">I agree to the terms and conditions</label>
+                                </div>
+                                <button type="submit" class="btn_3 mt-3">Register</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!--================Register_part end =================-->
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+<script>
+    function togglePassword(inputId, iconId) {
+        var input = document.getElementById(inputId);
+        var icon = document.getElementById(iconId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+
+        // 🔥 يرجع يخفي تلقائيًا إذا كتب المستخدم
+        input.addEventListener("input", function () {
+            if (this.type === "text") {
+                this.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        });
+    }
+</script>

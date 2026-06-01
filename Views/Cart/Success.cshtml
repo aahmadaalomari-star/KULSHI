@@ -1,0 +1,87 @@
+﻿<section class="section_padding text-center success-section">
+    <div class="container">
+
+        <div class="card border-0 shadow-lg rounded-4 p-5 success-card">
+
+            <div class="success-icon mb-4">
+                ✓
+            </div>
+
+            <h2 class="fw-bold mb-3 success-title">
+                Order Placed Successfully!
+            </h2>
+
+            <p class="mb-4 text-muted-custom">
+                Thank you for your purchase.
+                Your order has been submitted and is being processed.
+            </p>
+
+            <a asp-action="Index"
+               asp-controller="Home"
+               class="btn btn-kulshi px-4 py-2 rounded-pill">
+                Back To Home
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+
+    /* Background */
+    .success-section {
+        background-color: #f5f7f9;
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Card */
+    .success-card {
+        border-top: 6px solid #214E70;
+    }
+
+    /* Icon */
+    .success-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto;
+        background-color: #5FB3B8;
+        color: #fff;
+        font-size: 40px;
+        font-weight: bold;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(95,179,184,0.3);
+    }
+
+    /* Title */
+    .success-title {
+        color: #214E70;
+    }
+
+    /* Muted Text */
+    .text-muted-custom {
+        color: #9E9E9E;
+        font-size: 16px;
+    }
+
+    /* Button */
+    .btn-kulshi {
+        background-color: #214E70;
+        color: #fff;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-kulshi:hover {
+            background-color: #5FB3B8;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(33,78,112,0.3);
+        }
+
+</style>

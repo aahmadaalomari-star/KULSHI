@@ -1,0 +1,246 @@
+﻿@using KULSHI.Models
+@model List<Order>
+
+<section class="section_padding admin-orders-section">
+    <div class="container">
+
+        <h3 class="mb-4 fw-bold page-title">Orders Management</h3>
+
+        <!-- SEARCH FORM -->
+        <form method="get" asp-action="AdminOrders" class="row mb-4 align-items-end">
+
+            <div class="col-md-4">
+                <label class="form-label fw-semibold label-k">Search by Order ID</label>
+                <input type="number"
+                       name="orderId"
+                       value="@Context.Request.Query["orderId"]"
+                       class="form-control kulshi-input"
+                       placeholder="Enter Order ID..." />
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-kulshi w-100">
+                    Search
+                </button>
+            </div>
+
+            <div class="col-md-2">
+                <a asp-action="AdminOrders" class="btn btn-kulshi-outline w-100">
+                    Reset
+                </a>
+            </div>
+
+        </form>
+
+        <!-- TABLE -->
+        <div class="table-responsive kulshi-table-wrapper">
+            <table class="table align-middle text-center mb-0 kulshi-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>User</th>
+                        <th>Phone</th>
+                        <th>Payment</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Area</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold text-primary-k">@order.Id</td>
+
+                            <td>@order.User?.Email</td>
+                            <td class="text-muted-k">@order.User?.PhoneNumber</td>
+
+                            <td>
+                                @{
+                                    string paymentClass = order.PaymentState switch
+                                    {
+                                        Order.PaymentStatus.Paid => "badge-paid",
+                                        Order.PaymentStatus.Unpaid => "badge-unpaid",
+                                        Order.PaymentStatus.Failed => "badge-failed",
+                                        _ => "badge-default"
+                                    };
+                                }
+
+                                <span class="badge-k @paymentClass">
+                                    @order.PaymentState
+                                </span>
+                            </td>
+
+                            <td class="text-muted-k">
+                                @order.OrderDate.ToString("dd MMM yyyy")
+                            </td>
+
+                            <td class="fw-bold total-k">
+                                @order.TotalAmount JD
+                            </td>
+
+                            <td>
+                                @order.Governorate.Name / @order.Area?.Name
+                            </td>
+
+                            <!-- STATUS COLUMN (لم يتم تغيير ألوان الأزرار) -->
+                            <td style="width:300px;">
+                                <div class="container-fluid p-0">
+                                    <div class="row g-1">
+
+                                        @foreach (var status in Enum.GetValues(typeof(Order.OrderStatus)))
+                                        {
+                                            var currentStatus = (Order.OrderStatus)status;
+                                            var isActive = order.Status == currentStatus;
+
+                                            string btnClass = currentStatus switch
+                                            {
+                                                Order.OrderStatus.Pending => isActive ? "btn-warning" : "btn-outline-warning",
+                                                Order.OrderStatus.Processing => isActive ? "btn-info" : "btn-outline-info",
+                                                Order.OrderStatus.Shipped => isActive ? "btn-primary" : "btn-outline-primary",
+                                                Order.OrderStatus.Delivered => isActive ? "btn-success" : "btn-outline-success",
+                                                Order.OrderStatus.Cancelled => isActive ? "btn-danger" : "btn-outline-danger",
+                                                _ => "btn-secondary"
+                                            };
+
+                                            var colClass = currentStatus == Order.OrderStatus.Cancelled
+                                            ? "col-12"
+                                            : "col-6";
+
+                                            <div class="@colClass">
+                                                <form asp-action="UpdateStatus" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@order.Id" />
+                                                    <input type="hidden" name="status" value="@currentStatus" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-sm w-100 rounded-pill fw-semibold status-btn @btnClass"
+                                                            @(isActive ? "disabled" : "")>
+                                                        @currentStatus
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@order.Id"
+                                   class="btn btn-sm btn-kulshi-outline">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
+ <style>
+.admin-orders-section {
+    background-color: #f5f7f9;
+}
+
+.page-title {
+    color: #214E70;
+}
+
+.label-k {
+    color: #214E70;
+}
+
+.kulshi-input {
+    border-radius: 8px;
+    border: 2px solid #9E9E9E;
+}
+
+.kulshi-input:focus {
+    border-color: #5FB3B8;
+    box-shadow: none;
+}
+
+.btn-kulshi {
+    background-color: #214E70;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.btn-kulshi:hover {
+    background-color: #5FB3B8;
+    color: #fff;
+}
+
+.btn-kulshi-outline {
+    border: 2px solid #214E70;
+    color: #214E70;
+    border-radius: 8px;
+}
+
+.btn-kulshi-outline:hover {
+    background-color: #214E70;
+    color: #fff;
+}
+
+.kulshi-table-wrapper {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.kulshi-table thead {
+    background-color: #214E70;
+    color: #fff;
+}
+
+.kulshi-table tbody tr:hover {
+    background-color: rgba(95,179,184,0.08);
+}
+
+.text-primary-k {
+    color: #214E70;
+}
+
+.text-muted-k {
+    color: #9E9E9E;
+}
+
+.total-k {
+    color: #214E70;
+}
+
+/* Payment Badges */
+.badge-k {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.badge-paid {
+    background-color: #5FB3B8;
+    color: #fff;
+}
+
+.badge-unpaid {
+    background-color: #9E9E9E;
+    color: #fff;
+}
+
+.badge-failed {
+    background-color: #214E70;
+    color: #fff;
+}
+
+.badge-default {
+    background-color: #ccc;
+    color: #fff;
+}
+</style>

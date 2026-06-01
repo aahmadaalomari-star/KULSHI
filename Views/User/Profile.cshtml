@@ -1,0 +1,201 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IdentityUser
+
+<section class="section_padding dashboard_area">
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            <h2 class="fw-bold dashboard-title">
+                My Dashboard
+            </h2>
+            <p class="text-muted">
+                Welcome back, @Model.UserName?.Replace("_", " ") 👋
+            </p>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="row mb-5 g-4">
+
+            <div class="col-md-4">
+                <div class="card stat-card text-center p-4 h-100">
+                    <h6>Total Orders</h6>
+                    <h3>@ViewBag.OrdersCount</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card stat-card text-center p-4 h-100">
+                    <h6>Items in Cart</h6>
+                    <h3>@ViewBag.CartCount</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card stat-card text-center p-4 h-100">
+                    <h6>Total Spent</h6>
+                    <h3>@ViewBag.TotalSpent JD</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- ACCOUNT INFO -->
+            <div class="col-lg-6">
+                <div class="card info-card h-100">
+
+                    <div class="card-header card-header-kulshi">
+                        Account Information
+                    </div>
+
+                    <div class="card-body">
+
+                        <p>
+                            <strong>Username:</strong>
+                            @Model.UserName?.Replace("_", " ")
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            @Model.Email
+                        </p>
+
+                        <p>
+                            <strong>Phone:</strong>
+                            @(string.IsNullOrEmpty(Model.PhoneNumber)
+                                                        ? "Not Provided"
+                                                        : Model.PhoneNumber)
+                        </p>
+
+                        <a asp-action="EditProfile"
+                           asp-controller="User"
+                           class="btn btn-kulshi mt-3">
+                            Edit Profile
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAST ORDER -->
+            <div class="col-lg-6">
+                <div class="card info-card h-100">
+
+                    <div class="card-header card-header-kulshi">
+                        Last Order
+                    </div>
+
+                    <div class="card-body">
+
+                        @if (ViewBag.LastOrder != null)
+                        {
+                            <p><strong>Order #:</strong> @ViewBag.LastOrder.Id</p>
+                            <p><strong>Date:</strong> @ViewBag.LastOrder.OrderDate.ToString("dd MMM yyyy")</p>
+                            <p><strong>Total:</strong> @ViewBag.LastOrder.TotalAmount JD</p>
+                        }
+                        else
+                        {
+                            <p class="text-muted">
+                                You haven't placed any orders yet.
+                            </p>
+                        }
+
+                        <a asp-action="Index"
+                           asp-controller="Order"
+                           class="btn btn-outline-kulshi mt-3">
+                            View All Orders
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+
+    /* ===== Background ===== */
+    .dashboard_area {
+        background-color: #f5f7f9;
+    }
+
+    /* ===== Title ===== */
+    .dashboard-title {
+        color: #214E70;
+    }
+
+    /* ===== Stat Cards ===== */
+    .stat-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+        transition: 0.3s ease;
+    }
+
+        .stat-card h6 {
+            color: #9E9E9E;
+            font-weight: 600;
+        }
+
+        .stat-card h3 {
+            color: #214E70;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(33,78,112,0.15);
+        }
+
+    /* ===== Info Cards ===== */
+    .info-card {
+        border: none;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    }
+
+    .card-header-kulshi {
+        background-color: #214E70;
+        color: white;
+        font-weight: 600;
+        border-top-left-radius: 25px;
+        border-top-right-radius: 25px;
+    }
+
+    /* ===== Buttons ===== */
+    .btn-kulshi {
+        background-color: #214E70;
+        color: white;
+        border-radius: 30px;
+        padding: 8px 25px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+        .btn-kulshi:hover {
+            background-color: #5FB3B8;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-outline-kulshi {
+        border: 2px solid #214E70;
+        color: #214E70;
+        border-radius: 30px;
+        padding: 8px 25px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+        .btn-outline-kulshi:hover {
+            background-color: #214E70;
+            color: white;
+        }
+
+</style>

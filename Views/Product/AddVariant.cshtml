@@ -1,0 +1,313 @@
+﻿@model KULSHI.Models.ProductVariant
+
+<div class="container mt-5 variant-create">
+    <div class="col-md-8 mx-auto">
+
+        <div class="card shadow-sm border-0 rounded-4 create-card">
+
+            <!-- Header -->
+            <div class="card-header header-kulshi">
+                <h4 style="color:white" class="mb-0">Add Variant</h4>
+            </div>
+
+            <div class="card-body p-4">
+
+                <form asp-action="AddVariant"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           asp-for="ProductId"
+                           value="@ViewBag.ProductId" />
+
+                    <div asp-validation-summary="All"
+                         class="text-danger mb-3"></div>
+
+                    <!-- Color -->
+                    <div class="mb-3">
+                        <label class="fw-bold label-k">Color</label>
+                        <input asp-for="Color"
+                               class="form-control kulshi-input" />
+                    </div>
+
+                    <!-- Size -->
+                    <div class="mb-3">
+                        <label class="fw-bold label-k">Size</label>
+                        <input asp-for="Size"
+                               class="form-control kulshi-input" />
+                    </div>
+
+                    <!-- Price -->
+                    <div class="mb-3">
+                        <label class="fw-bold label-k">Price</label>
+                        <input asp-for="Price"
+                               class="form-control kulshi-input" />
+                    </div>
+
+                    <!-- Stock -->
+                    <div class="mb-3">
+                        <label class="fw-bold label-k">Stock</label>
+                        <input asp-for="Stock"
+                               class="form-control kulshi-input" />
+                    </div>
+
+                    <!-- Upload Images -->
+                    <div class="mt-4">
+
+                        <label class="fw-bold mb-2 label-k">
+                            Upload Images (3-10)
+                        </label>
+
+                        <div id="dropArea" class="drop-area">
+                            <p>Drag & Drop images here or click to select</p>
+                            <input type="file"
+                                   id="imageInput"
+                                   name="images"
+                                   multiple
+                                   accept=".jpg,.jpeg,.png,.webp"
+                                   hidden />
+                        </div>
+
+                        <div id="previewContainer"
+                             class="preview-container mt-3"></div>
+
+                        <small class="text-muted-custom">
+                            You can upload any number of images or leave it empty.
+                        </small>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-kulshi w-100 mt-4 rounded-pill">
+                        Add Variant
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+
+    /* Page Background */
+    .variant-create {
+        background-color: #f5f7f9;
+    }
+
+    /* Card */
+    .create-card {
+        border-top: 6px solid #214E70;
+    }
+
+    /* Header */
+    .header-kulshi {
+        background-color: #214E70;
+        color: #fff;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+    }
+
+    /* Labels */
+    .label-k {
+        color: #214E70;
+    }
+
+    /* Inputs */
+    .kulshi-input {
+        border-radius: 12px;
+        border: 2px solid #9E9E9E;
+        transition: 0.2s;
+    }
+
+        .kulshi-input:focus {
+            border-color: #5FB3B8;
+            box-shadow: 0 0 0 3px rgba(95,179,184,0.15);
+        }
+
+    /* Upload Area */
+    .drop-area {
+        border: 2px dashed #214E70;
+        border-radius: 15px;
+        padding: 40px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.3s;
+        background-color: #ffffff;
+        color: #214E70;
+    }
+
+        .drop-area:hover {
+            background-color: rgba(95,179,184,0.08);
+        }
+
+    /* Preview */
+    .preview-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .preview-box {
+        position: relative;
+    }
+
+        .preview-box img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #5FB3B8;
+        }
+
+    /* Remove Button */
+    .remove-btn {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .remove-btn:hover {
+            background: #b02a37;
+        }
+
+    /* Button */
+    .btn-kulshi {
+        background-color: #214E70;
+        color: #fff;
+        border: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-kulshi:hover {
+            background-color: #5FB3B8;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(33,78,112,0.25);
+        }
+
+    .text-muted-custom {
+        color: #9E9E9E;
+    }
+
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const dropArea = document.getElementById("dropArea");
+        const input = document.getElementById("imageInput");
+        const previewContainer = document.getElementById("previewContainer");
+
+        let selectedFiles = [];
+
+        // فتح اختيار الملفات عند الضغط
+        dropArea.addEventListener("click", function () {
+            input.click();
+        });
+            dropArea.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        dropArea.style.borderColor = "#5FB3B8";
+        dropArea.style.backgroundColor = "rgba(95,179,184,0.08)";
+    });
+
+    dropArea.addEventListener("dragleave", function () {
+        dropArea.style.borderColor = "#214E70";
+        dropArea.style.backgroundColor = "#ffffff";
+    });
+
+        // عند اختيار ملفات
+        input.addEventListener("change", function (e) {
+            handleFiles(e.target.files);
+        });
+
+        // Drag Over
+        dropArea.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            dropArea.style.background = "#dee2e6";
+        });
+
+        dropArea.addEventListener("dragleave", function () {
+            dropArea.style.background = "#f8f9fa";
+        });
+
+        dropArea.addEventListener("drop", function (e) {
+            e.preventDefault();
+            dropArea.style.background = "#f8f9fa";
+            handleFiles(e.dataTransfer.files);
+        });
+
+        function handleFiles(files) {
+
+            for (let file of files) {
+
+                if (!file.type.startsWith("image/")) continue;
+
+                selectedFiles.push(file);
+            }
+
+            renderPreview();
+            updateInputFiles();
+        }
+
+        function renderPreview() {
+
+            previewContainer.innerHTML = "";
+
+            selectedFiles.forEach(function (file, index) {
+
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+
+                    const div = document.createElement("div");
+                    div.classList.add("preview-box");
+
+                    div.innerHTML = `
+                        <img src="${e.target.result}" />
+                        <button type="button"
+                                class="remove-btn"
+                                data-index="${index}">x</button>
+                    `;
+
+                    previewContainer.appendChild(div);
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // حذف صورة
+        previewContainer.addEventListener("click", function (e) {
+            if (e.target.classList.contains("remove-btn")) {
+                const index = e.target.getAttribute("data-index");
+                selectedFiles.splice(index, 1);
+                renderPreview();
+                updateInputFiles();
+            }
+        });
+
+        function updateInputFiles() {
+            const dataTransfer = new DataTransfer();
+            selectedFiles.forEach(function (file) {
+                dataTransfer.items.add(file);
+            });
+            input.files = dataTransfer.files;
+        }
+
+    });
+</script>

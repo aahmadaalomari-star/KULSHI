@@ -1,0 +1,144 @@
+﻿@model List<KULSHI.Models.Complaint>
+
+<section class="section_padding admin-complaints">
+    <div class="container">
+
+        <h2 class="mb-4 fw-bold page-title">
+            Complaints Management
+        </h2>
+
+        <div class="table-responsive table-wrapper shadow-sm rounded-4">
+
+            <table class="table align-middle text-center mb-0 kulshi-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Order</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold text-primary-k">@c.Id</td>
+
+                            <td>
+                                <span class="order-badge">
+                                    Order #@c.OrderId
+                                </span>
+                            </td>
+
+                            <td>@c.User?.UserName</td>
+                            <td class="text-muted-k">@c.User?.PhoneNumber</td>
+                            <td class="text-muted-k">@c.User?.Email</td>
+
+                            <td class="message-cell">
+                                @c.Message
+                            </td>
+
+                            <td class="text-muted-k">
+                                @c.CreatedAt.ToString("dd MMM yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                <form asp-action="Delete"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure?')">
+
+                                    <input type="hidden" name="id" value="@c.Id" />
+
+                                    <button class="btn btn-delete btn-sm rounded-pill">
+                                        Delete
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+
+    .admin-complaints {
+        background-color: #f5f7f9;
+    }
+
+    .page-title {
+        color: #214E70;
+    }
+
+    /* Table Wrapper */
+    .table-wrapper {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    /* Table Header */
+    .kulshi-table thead {
+        background-color: #214E70;
+        color: #fff;
+    }
+
+    /* Row Hover */
+    .kulshi-table tbody tr:hover {
+        background-color: rgba(95,179,184,0.08);
+    }
+
+    .text-primary-k {
+        color: #214E70;
+    }
+
+    .text-muted-k {
+        color: #9E9E9E;
+    }
+
+    /* Order Badge */
+    .order-badge {
+        background-color: #5FB3B8;
+        color: #fff;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    /* Message Cell */
+    .message-cell {
+        max-width: 250px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: #214E70;
+    }
+
+    /* Delete Button */
+    /* Delete Button - Red */
+    .btn-delete {
+        background-color: #dc3545; /* أحمر Bootstrap القياسي */
+        color: #fff;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-delete:hover {
+            background-color: #b02a37; /* أحمر أغمق عند hover */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(220,53,69,0.3);
+        }
+
+</style>

@@ -1,0 +1,245 @@
+﻿@model KULSHI.ViewModels.ProductEditVM
+
+<div class="container mt-5 product-edit">
+    <div class="col-md-10 mx-auto">
+
+        <div class="card shadow-sm border-0 rounded-4 edit-card">
+
+            <div class="card-header header-kulshi">
+                <h4 style="color:white" class="mb-0">Edit Product</h4>
+            </div>
+
+            <div class="card-body p-4">
+
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Product.Id" />
+
+                    <!-- PRODUCT INFO -->
+
+                    <div class="mb-3">
+                        <label class="label-k fw-bold">Name</label>
+                        <input asp-for="Product.Name" class="form-control kulshi-input" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="label-k fw-bold">Description</label>
+                        <textarea asp-for="Product.Description"
+                                  class="form-control kulshi-input"
+                                  rows="4"></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="label-k fw-bold">Category</label>
+                        <div class="category-box p-3">
+                            @foreach (var cat in ViewBag.Categories)
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           asp-for="Product.CategoryId"
+                                           value="@cat.Id" />
+                                    <label class="form-check-label">
+                                        @cat.Name
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <hr />
+                    <h5 class="fw-bold label-k">Product Variants</h5>
+
+                    @for (int i = 0; i < Model.Variants.Count; i++)
+                    {
+                        <div class="variant-card mb-4 p-3">
+
+                            <input type="hidden" asp-for="Variants[i].Id" />
+                            <input type="hidden" asp-for="Variants[i].ProductId" />
+
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <label class="fw-bold label-k">Color</label>
+                                    <input asp-for="Variants[i].Color" class="form-control kulshi-input" />
+                                </div>
+
+                                <div class="col-md-2">
+                                    <label class="fw-bold label-k">Size</label>
+                                    <input asp-for="Variants[i].Size" class="form-control kulshi-input" />
+                                </div>
+
+                                <div class="col-md-2">
+                                    <label class="fw-bold label-k">Price</label>
+                                    <input asp-for="Variants[i].Price" class="form-control kulshi-input" />
+                                </div>
+
+                                <div class="col-md-2">
+                                    <label class="fw-bold label-k">Stock</label>
+                                    <input asp-for="Variants[i].Stock" class="form-control kulshi-input" />
+                                </div>
+                            </div>
+
+                            <!-- IMAGES -->
+                            <div>
+                                <label class="fw-bold mb-2 label-k">Images</label>
+
+                                <div class="image-container d-flex flex-wrap gap-2">
+
+                                    @if (Model.Variants[i].Images != null && Model.Variants[i].Images.Any())
+                                    {
+                                        foreach (var img in Model.Variants[i].Images)
+                                        {
+                                            <div class="image-box">
+                                                <img src="@img.ImageUrl"
+                                                     data-id="@img.Id"
+                                                     class="product-image" />
+
+                                                <span class="delete-btn"
+                                                      data-id="@img.Id">✕</span>
+                                            </div>
+                                        }
+                                    }
+
+                                </div>
+
+                                <!-- Drop Zone -->
+                                <div class="upload-box mt-3"
+                                     data-variant="@Model.Variants[i].Id">
+
+                                    <span>Drag & Drop Images Here or Click</span>
+
+                                    <input type="file"
+                                           class="image-input"
+                                           multiple
+                                           hidden />
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                    <button class="btn btn-kulshi w-100 mt-3 rounded-pill">
+                        Update Product
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+ <style>
+    .product-edit {
+        background-color: #f5f7f9;
+    }
+
+    .edit-card {
+        border-top: 6px solid #214E70;
+    }
+
+    .header-kulshi {
+        background-color: #214E70;
+        color: #fff;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+    }
+
+    .label-k {
+        color: #214E70;
+    }
+
+    .kulshi-input {
+        border-radius: 12px;
+        border: 2px solid #9E9E9E;
+        transition: 0.2s;
+    }
+
+        .kulshi-input:focus {
+            border-color: #5FB3B8;
+            box-shadow: 0 0 0 3px rgba(95,179,184,0.15);
+        }
+
+    .category-box {
+        border: 2px solid #9E9E9E;
+        border-radius: 12px;
+    }
+
+    .form-check-input:checked {
+        background-color: #214E70;
+        border-color: #214E70;
+    }
+
+    .variant-card {
+        background: #ffffff;
+        border-radius: 15px;
+        border-left: 4px solid #5FB3B8;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    /* Images */
+    .image-box {
+        position: relative;
+        display: inline-block;
+    }
+
+        .image-box img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #5FB3B8;
+        }
+
+    .delete-btn {
+        position: absolute;
+        top: 5px;
+        right: 6px;
+        background: #dc3545;
+        color: white;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .delete-btn:hover {
+            background: #b02a37;
+        }
+
+    /* Upload Box */
+    .upload-box {
+        border: 2px dashed #214E70;
+        padding: 25px;
+        text-align: center;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+        background-color: #ffffff;
+        color: #214E70;
+    }
+
+        .upload-box.drag-active {
+            background: rgba(95,179,184,0.08);
+            border-color: #5FB3B8;
+        }
+
+    /* Button */
+    .btn-kulshi {
+        background-color: #214E70;
+        color: #fff;
+        border: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-kulshi:hover {
+            background-color: #5FB3B8;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(33,78,112,0.25);
+        }
+ </style>

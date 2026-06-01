@@ -1,0 +1,100 @@
+﻿@model UserRoleVM
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    .main-card-color {
+        background-color: #6AB3C1 !important;
+    }
+
+    .email-highlight {
+        color: #1A4367;
+    }
+
+    .btn-outline-custom {
+        border: 1px solid #6AB3C1;
+        color: #6AB3C1;
+    }
+
+        .btn-outline-custom:hover {
+            transition: all 0.3s ease-in-out;
+            background-color: #6AB3C1;
+            color: white;
+        }
+
+    .form-check-input:checked {
+        background-color: #1A4367;
+        border-color: #1A4367;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0">
+
+                <!-- Header -->
+                <div class="card-header main-card-color text-white">
+                    <h5 style="color:white" class="mb-0">
+                        <i style="color:white" class="fa fa-user-gear me-2"></i>
+                        Manage Roles
+                    </h5>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body">
+
+                    <p class="fw-bold text-center mb-4">
+                        User Email:
+                        <span class="email-highlight">
+                            @Model.UserEmail
+                        </span>
+                    </p>
+
+                    <form asp-action="ManageRole" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="UserId" />
+
+                        <div class="mb-4">
+                            @for (int i = 0; i < Model.Roles.Count; i++)
+                            {
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input"
+                                           asp-for="Roles[i].IsSelected" />
+
+                                    <label class="form-check-label ms-2">
+                                        @Model.Roles[i].RoleName
+                                    </label>
+
+                                    <input type="hidden"
+                                           asp-for="Roles[i].RoleName" />
+                                </div>
+                            }
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-action="Index"
+                               asp-controller="User"
+                               class="btn btn-outline-custom">
+                                <i class="fa fa-arrow-left me-1"></i>
+                                Back
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                <i class="fa fa-save me-1"></i>
+                                Save Roles
+                            </button>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

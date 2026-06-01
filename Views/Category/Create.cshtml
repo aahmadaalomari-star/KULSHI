@@ -1,0 +1,108 @@
+﻿@model KULSHI.Models.Category
+
+<section class="section_padding admin-create-category">
+    <div class="container">
+
+        <div class="card shadow-sm border-0 rounded-4 p-4 create-card">
+
+            <h4 class="fw-bold mb-4 page-title">
+                Add New Category
+            </h4>
+
+            <form asp-action="Create"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label label-k">
+                        Category Name
+                    </label>
+                    <input asp-for="Name"
+                           class="form-control kulshi-input"
+                           placeholder="Enter category name..." />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label label-k">
+                        Category Image
+                    </label>
+                    <input type="file"
+                           name="imageFile"
+                           class="form-control kulshi-input-file" />
+                </div>
+
+                <button type="submit"
+                        class="btn btn-kulshi px-4 rounded-pill">
+                    Save Category
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+<style>
+
+    .admin-create-category {
+        background-color: #f5f7f9;
+        min-height: 70vh;
+    }
+
+    .create-card {
+        max-width: 600px;
+        margin: auto;
+        border-top: 6px solid #214E70;
+    }
+
+    .page-title {
+        color: #214E70;
+    }
+
+    .label-k {
+        font-weight: 600;
+        color: #214E70;
+    }
+
+    /* Input */
+    .kulshi-input {
+        border-radius: 12px;
+        border: 2px solid #9E9E9E;
+        padding: 10px 15px;
+        transition: 0.2s;
+    }
+
+        .kulshi-input:focus {
+            border-color: #5FB3B8;
+            box-shadow: 0 0 0 3px rgba(95,179,184,0.15);
+        }
+
+    /* File Input */
+    .kulshi-input-file {
+        border-radius: 12px;
+        border: 2px solid #9E9E9E;
+        padding: 8px;
+    }
+
+        .kulshi-input-file:focus {
+            border-color: #5FB3B8;
+            box-shadow: none;
+        }
+
+    /* Button */
+    .btn-kulshi {
+        background-color: #214E70;
+        color: #fff;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-kulshi:hover {
+            background-color: #5FB3B8;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(33,78,112,0.25);
+        }
+
+</style>
